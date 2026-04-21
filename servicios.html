@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>diseño wed</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+ <header class="main-header">
+    <a href="index.html">
+      <img src="LOGO.JPG.jpeg" alt=logo width="150" height="200" alt="logotipo" class="logo">
+    </a>
+  <nav class="nav-menu">
+    <ul>
+      <a href="index.html"><li>Inicio</li></a>
+      <a href="servicios.html"><li>Servicios</li></a>
+      <a href="contacto.html"><li>Contacto</li></a>
+    </ul>
+  </nav>
+</header>
+
+<body>
+   <main class="content-container">
+  <!-- Sección de Bienvenida (Hero) -->
+  <section class="hero">
+    <h1>Bienvenido a nuestra plataforma de ropa deportiva EDITH SPORTWEAR</h1>
+     <p>Ropa deportiva moderna</p>
+  </section>
+</header><div class="cart">
+🛒 Carrito: <span id="cart-count">0</span>
+</div><section class="products">
+<div class="card">
+<img src="conjunto.jpg">
+<h3>Conjunto FIT </h3>
+<p>$499</p>
+<button class="btn" onclick="addToCart('Conjunto Fit',499)">Agregar</button>
+</div><div class="card">
+<img src="top.jpg">
+<h3>Top Deportivo</h3>
+<p>$199</p>
+<button class="btn" onclick="addToCart('Top Deportivo',199)">Agregar</button>
+</div><div class="card">
+<img src="leggins.jpg">
+<h3>Leggings Pro</h3>
+<p>$299</p>
+<button class="btn" onclick="addToCart('Top Deportivo',199)">Agregar</button>
+</div><div class="card">
+<img src="playera.jpg">
+<h3>Playera</h3>
+<p>$100</p>
+<button class="btn" onclick="addToCart('Top Deportivo',199)">Agregar</button>
+</div><div class="card">
+<img src="licra.jpg">
+<h3>Licra</h3>
+<p>$150</p>
+<button class="btn" onclick="addToCart('Top Deportivo',199)">Agregar</button>
+</div><div class="card">
+<img src="falda.jpg">
+<h3>flada short</h3>
+<p>$160</p>
+<button class="btn" onclick="addToCart('Leggings Pro',299)">Agregar</button>
+<button class="btn" onclick="addToCart('Top Deportivo',199)">Agregar</button>
+</div><div class="card">
+<img src="calcetas.jpg">
+<h3>calcetas</h3>
+<p>$55</p>
+<button class="btn" onclick="addToCart('Top Deportivo',199)">Agregar</button>
+</div><div class="card">
+<img src="tenis.jpg">
+<h3>Tenis</h3>
+<p>$450</p>
+<button class="btn" onclick="addToCart('Top Deportivo',199)">Agregar</button>
+</div><div class="card">
+<img src="tenis2.jpg">
+<h3>tenis</h3>
+<p>$299</p>
+<button class="btn" onclick="addToCart('Top Deportivo',199)">Agregar</button>
+</div><div class="card">
+<img src="tenis 3.jpg">
+<h3>tenis</h3>
+<p>$500</p>
+<button class="btn" onclick="addToCart('Top Deportivo',199)">Agregar</button>
+</div><div class="card">
+<img src="tenis4.jpg">
+<h3>Tenis</h3>
+<p>$450</p>
+<button class="btn" onclick="addToCart('Top Deportivo',199)">Agregar</button>
+</div><div class="card">
+<img src="tenis5.jpg">
+<h3>tenis</h3>
+<p>$299</p>
+<button class="btn" onclick="addToCart('Top Deportivo',199)">Agregar</button>
+</div>
+</section><a id="whatsappBtn" href="#" class="whatsapp" target="_blank">Comprar por WhatsApp</a>
+
+<script>
+let cart=[];
+function addToCart(name,price){
+ cart.push({name,price});
+ document.getElementById('cart-count').innerText=cart.length;
+ updateWhatsApp();
+}
+
+function updateWhatsApp(){
+ let message='Hola, quiero comprar:%0A';
+ let total=0;
+ cart.forEach(item=>{
+ message+=`- ${item.name} $${item.price}%0A`;
+ total+=item.price;
+ });
+ message+=`Total: $${total}`;
+ document.getElementById('whatsappBtn').href=`https://wa.me/5210000000000?text=${message}`;
+}
+// Instagram compra
+function comprarInstagram(){
+ let message='Hola, quiero comprar:%0A';
+ let total=0;
+ cart.forEach(item=>{
+ message+=`- ${item.name} $${item.price}%0A`;
+ total+=item.price;
+ });
+ message+=`Total: $${total}`;
+ window.open(`https://www.instagram.com/TU_USUARIO_AQUI`,'_blank');
+}
+</script><a href="https://www.instagram.com/TU_USUARIO_AQUI" target="_blank" style="position:fixed;bottom:80px;right:20px;background:#E1306C;color:#fff;padding:15px;border-radius:50px;text-decoration:none;font-weight:bold;">
+📸 Comprar por Instagram</a>
+</body>
+</html>
+ </div>
+ </section>
+<footer class="main-footer">
+  <p>&copy; 2026 EDITH SPORTWEAR </p>
+</footer>
